@@ -1,0 +1,1051 @@
+<html lang="zh-CN"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>《文物有话说》- 晋商博物馆文物投票</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- 自定义Tailwind配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'jin-red': '#8B2323',
+                        'jin-bronze': '#CD7F32',
+                        'jin-gold': '#DAA520',
+                        'jin-beige': '#F5F5DC',
+                        'jin-dark': '#3E2723',
+                        'jin-light': '#FFF8E1'
+                    },
+                    fontFamily: {
+                        'fangzheng': ['"FangZhengKaiTi"', '"KaiTi"', 'serif'],
+                        'siyuan': ['"SourceHanSansSC"', '"Microsoft YaHei"', 'sans-serif']
+                    },
+                    backgroundImage: {
+                        'bronze-pattern': "url('https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/3f25185ec9444d96bd0950478770b555~tplv-a9rns2rl98-image.image?rcl=2025120420524845655A6F4A4E5B217D2B&rk3s=8e244e95&rrcfp=f06b921b&x-expires=1767444828&x-signature=bJnHHK3L73lZUB2L%2F96NxqTiBeY%3D')",
+                        '票号元素': "url('https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/12b8b86f0b3847d8817c01dc4bb086bb~tplv-a9rns2rl98-image.image?rcl=2025120420524845655A6F4A4E5B217D2B&rk3s=8e244e95&rrcfp=f06b921b&x-expires=1767444827&x-signature=lMZgM9C%2BWKs2ParVISRcMnb545E%3D')"
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            }
+            .text-shadow-sm {
+                text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+            }
+            .card-hover {
+                transition: all 0.3s ease;
+            }
+            .card-hover:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            }
+            .btn-bronze {
+                position: relative;
+                overflow: hidden;
+                transition: all 0.3s ease;
+            }
+            .btn-bronze::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: -100%;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+                transition: all 0.6s ease;
+            }
+            .btn-bronze:hover::before {
+                left: 100%;
+            }
+            .btn-bronze:active {
+                transform: scale(0.98);
+            }
+            .bronze-pattern-overlay {
+                position: relative;
+            }
+            .bronze-pattern-overlay::after {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-image: url('https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/3f25185ec9444d96bd0950478770b555~tplv-a9rns2rl98-image.image?rcl=2025120420524845655A6F4A4E5B217D2B&rk3s=8e244e95&rrcfp=f06b921b&x-expires=1767444828&x-signature=bJnHHK3L73lZUB2L%2F96NxqTiBeY%3D');
+                opacity: 0.1;
+                pointer-events: none;
+            }
+            .scroll-snap-x {
+                scroll-snap-type: x mandatory;
+            }
+            .scroll-snap-center {
+                scroll-snap-align: center;
+            }
+            .artifact-detail-img {
+                transition: all 0.5s ease;
+                opacity: 0;
+                transform: scale(0.95);
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                z-index: -1;
+            }
+            .artifact-card:hover .artifact-detail-img {
+                opacity: 1;
+                transform: scale(1);
+                z-index: 1;
+            }
+            .artifact-card:hover .artifact-main-img {
+                opacity: 0;
+                z-index: 0;
+            }
+            .vote-animation {
+                animation: votePulse 0.6s ease;
+            }
+            @keyframes votePulse {
+                0% { transform: scale(1); }
+                50% { transform: scale(1.2); }
+                100% { transform: scale(1); }
+            }
+            .rank-change-up {
+                animation: rankUp 1s ease;
+            }
+            .rank-change-down {
+                animation: rankDown 1s ease;
+            }
+            @keyframes rankUp {
+                0% { background-color: transparent; }
+                50% { background-color: rgba(46, 125, 50, 0.3); }
+                100% { background-color: transparent; }
+            }
+            @keyframes rankDown {
+                0% { background-color: transparent; }
+                50% { background-color: rgba(198, 40, 40, 0.3); }
+                100% { background-color: transparent; }
+            }
+        }
+    </style>
+</head>
+<body class="bg-jin-beige font-siyuan text-jin-dark">
+    <!-- 导航栏 -->
+    <nav class="bg-jin-red text-jin-light shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <img src="https://p9-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/ab7c2d6a245140278cc1139de5f5261b~tplv-a9rns2rl98-image.image?rcl=2025120420524845655A6F4A4E5B217D2B&amp;rk3s=8e244e95&amp;rrcfp=f06b921b&amp;x-expires=1767444827&amp;x-signature=0iTwRhr2d2sXufi2123mJkS7wsc%3D" alt="晋商博物馆" class="h-10 w-auto">
+                <span class="text-xl font-fangzheng hidden md:inline">晋商博物馆</span>
+            </div>
+            <div class="hidden md:flex space-x-6">
+                <a href="#home" class="hover:text-jin-bronze transition-colors duration-300 font-fangzheng">首页</a>
+                <a href="#artifacts" class="hover:text-jin-bronze transition-colors duration-300 font-fangzheng">文物投票</a>
+                <a href="#ranking" class="hover:text-jin-bronze transition-colors duration-300 font-fangzheng">票数排行</a>
+                <a href="#rules" class="hover:text-jin-bronze transition-colors duration-300 font-fangzheng">投票规则</a>
+            </div>
+            <div class="md:hidden">
+                <button id="mobile-menu-button" class="text-jin-light focus:outline-none">
+                    <i class="fa fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        <!-- 移动端菜单 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-jin-red pb-4">
+            <div class="container mx-auto px-4 flex flex-col space-y-3">
+                <a href="#home" class="hover:text-jin-bronze transition-colors duration-300 font-fangzheng py-2">首页</a>
+                <a href="#artifacts" class="hover:text-jin-bronze transition-colors duration-300 font-fangzheng py-2">文物投票</a>
+                <a href="#ranking" class="hover:text-jin-bronze transition-colors duration-300 font-fangzheng py-2">票数排行</a>
+                <a href="#rules" class="hover:text-jin-bronze transition-colors duration-300 font-fangzheng py-2">投票规则</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 首页 Banner -->
+    <section id="home" class="relative h-[50vh] md:h-[70vh] bg-cover bg-center bronze-pattern-overlay" style="background-image: url('https://p11-doubao-search-sign.byteimg.com/pgc-image/RPltNmS4zKRF29~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&amp;x-expires=1780404782&amp;x-signature=DzbZuC96Q9hMn9MIeGMpnA5RVE8%3D');">
+        <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+            <div class="text-center text-jin-light px-4">
+                <div class="inline-block bg-jin-red bg-opacity-90 px-6 py-2 rounded-lg mb-4">
+                    <h2 class="text-2xl md:text-3xl font-fangzheng text-shadow">《文物有话说》特别节目</h2>
+                </div>
+                <h1 class="text-4xl md:text-6xl font-fangzheng mb-4 text-shadow">晋商文化珍宝</h1>
+                <p class="text-xl md:text-2xl mb-8 max-w-2xl mx-auto text-shadow-sm">探索晋商历史，为您喜爱的文物投票</p>
+                <a href="#artifacts" class="inline-block bg-jin-bronze hover:bg-opacity-90 text-jin-light font-bold py-3 px-8 rounded-lg shadow-lg btn-bronze transition-all duration-300">
+                    开始投票
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 文物投票区 -->
+    <section id="artifacts" class="py-16 bg-jin-beige">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-fangzheng text-center mb-2 text-jin-red">珍贵文物投票</h2>
+            <p class="text-center text-jin-dark mb-12 max-w-3xl mx-auto">晋商博物馆精选五件代表性文物，展现晋商文化的深厚底蕴。请为您喜爱的文物投上一票！</p>
+            
+            <!-- 文物卡片网格 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="artifacts-grid">
+                <!-- 文物1：黄花梨嵌宝福寿纹戥子 -->
+                <div class="artifact-card bg-white rounded-lg overflow-hidden shadow-lg card-hover relative">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://p11-doubao-search-sign.byteimg.com/labis/5ed08b42332becda24ff4dbe30c13ded~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&amp;x-expires=1780404782&amp;x-signature=L%2FxZwtYxwLfp0TE2hArGJs3eQcI%3D" alt="黄花梨嵌宝福寿纹戥子" class="artifact-main-img w-full h-full object-cover transition-opacity duration-500">
+                        <img src="https://p11-doubao-search-sign.byteimg.com/labis/818726d6202566d1db2df09dfd302a39~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&amp;x-expires=1780404782&amp;x-signature=aBAQIpNh%2BcD042WIpVQx%2BBNJf7I%3D" alt="黄花梨嵌宝福寿纹戥子细节" class="artifact-detail-img">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="text-xl font-fangzheng text-jin-red">黄花梨嵌宝福寿纹戥子</h3>
+                            <span class="bg-jin-bronze text-white text-sm font-bold px-2 py-1 rounded">No.1</span>
+                        </div>
+                        <p class="text-jin-dark mb-4">清代精密计量工具，黄花梨木胎嵌宝石，工艺精湛，象征晋商诚信经营理念。</p>
+                        <!-- 文物有话说 -->
+                        <div class="artifact-saying bg-jin-light border-l-4 border-jin-bronze p-3 mb-4 rounded-r-lg hidden">
+                            <p class="text-jin-dark italic text-sm">
+                                <i class="fa fa-quote-left text-jin-bronze mr-2"></i>
+                                我是晋商诚信的见证者，精准计量，童叟无欺，百年商道尽在权衡之间。
+                                <i class="fa fa-quote-right text-jin-bronze ml-2"></i>
+                            </p>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center">
+                                <span class="text-jin-dark font-bold mr-4">
+                                    <i class="fa fa-heart text-jin-red"></i> 
+                                    <span class="vote-count" data-id="1">1,245</span>
+                                </span>
+                                <button class="saying-btn text-jin-bronze hover:text-jin-red transition-colors duration-300" data-id="1">
+                                    <i class="fa fa-comment"></i> 文物有话说
+                                </button>
+                            </div>
+                            <button class="vote-btn bg-jin-red hover:bg-opacity-90 text-white font-bold py-2 px-4 rounded transition-all duration-300" data-id="1">
+                                投票
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 文物2：光绪九年蔚泰厚票号账册 -->
+                <div class="artifact-card bg-white rounded-lg overflow-hidden shadow-lg card-hover relative">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://p3-doubao-search-sign.byteimg.com/tos-cn-i-qvj2lq49k0/160ec3d3464f45f8838b17434ce09f86~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&amp;x-expires=1780404782&amp;x-signature=5uHe9kG9kWjYdtr58C5jUCrxeG4%3D" alt="光绪九年蔚泰厚票号账册" class="artifact-main-img w-full h-full object-cover transition-opacity duration-500">
+                        <img src="https://p3-doubao-search-sign.byteimg.com/tos-cn-i-qvj2lq49k0/aa013ad01ffc4374bf4fcf3a6f5b6256~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&amp;x-expires=1780404782&amp;x-signature=v7%2BTn7O99G6Kirgwe5r1PW8lVEM%3D" alt="光绪九年蔚泰厚票号账册细节" class="artifact-detail-img">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="text-xl font-fangzheng text-jin-red">光绪九年蔚泰厚票号账册</h3>
+                            <span class="bg-jin-bronze text-white text-sm font-bold px-2 py-1 rounded">No.2</span>
+                        </div>
+                        <p class="text-jin-dark mb-4">记录蔚泰厚票号光绪九年财务往来，字体工整，见证晋商金融管理的严谨与精密。</p>
+                        <!-- 文物有话说 -->
+                        <div class="artifact-saying bg-jin-light border-l-4 border-jin-bronze p-3 mb-4 rounded-r-lg hidden">
+                            <p class="text-jin-dark italic text-sm">
+                                <i class="fa fa-quote-left text-jin-bronze mr-2"></i>
+                                我是晋商金融智慧的载体，一笔一划记录着百年商帮的财富传奇与诚信为本的商道。
+                                <i class="fa fa-quote-right text-jin-bronze ml-2"></i>
+                            </p>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center">
+                                <span class="text-jin-dark font-bold mr-4">
+                                    <i class="fa fa-heart text-jin-red"></i> 
+                                    <span class="vote-count" data-id="2">987</span>
+                                </span>
+                                <button class="saying-btn text-jin-bronze hover:text-jin-red transition-colors duration-300" data-id="2">
+                                    <i class="fa fa-comment"></i> 文物有话说
+                                </button>
+                            </div>
+                            <button class="vote-btn bg-jin-red hover:bg-opacity-90 text-white font-bold py-2 px-4 rounded transition-all duration-300" data-id="2">
+                                投票
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 文物3：日昇昌印章 -->
+                <div class="artifact-card bg-white rounded-lg overflow-hidden shadow-lg card-hover relative">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://p26-doubao-search-sign.byteimg.com/pgc-image/15260967764197152c7d4c6~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&amp;x-expires=1780404804&amp;x-signature=3oGZDGjrB96%2BBsucCouBbvUe9Qg%3D" alt="日昇昌印章" class="artifact-main-img w-full h-full object-cover transition-opacity duration-500">
+                        <img src="https://p3-doubao-search-sign.byteimg.com/labis/image/d069289e340f81e6dc337656f30fff4b~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&amp;x-expires=1780404804&amp;x-signature=21xSne3fNJnluwNrMFQj3iXw1L0%3D" alt="日昇昌印章细节" class="artifact-detail-img">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="text-xl font-fangzheng text-jin-red">日昇昌印章</h3>
+                            <span class="bg-jin-bronze text-white text-sm font-bold px-2 py-1 rounded">No.3</span>
+                        </div>
+                        <p class="text-jin-dark mb-4">中国第一家票号日昇昌的官方印章，铜质精良，印文清晰，象征晋商信用与权威。</p>
+                        <!-- 文物有话说 -->
+                        <div class="artifact-saying bg-jin-light border-l-4 border-jin-bronze p-3 mb-4 rounded-r-lg hidden">
+                            <p class="text-jin-dark italic text-sm">
+                                <i class="fa fa-quote-left text-jin-bronze mr-2"></i>
+                                我是晋商信用的象征，一印既出，汇通天下，见证了中国金融史上的辉煌篇章。
+                                <i class="fa fa-quote-right text-jin-bronze ml-2"></i>
+                            </p>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center">
+                                <span class="text-jin-dark font-bold mr-4">
+                                    <i class="fa fa-heart text-jin-red"></i> 
+                                    <span class="vote-count" data-id="3">1,532</span>
+                                </span>
+                                <button class="saying-btn text-jin-bronze hover:text-jin-red transition-colors duration-300" data-id="3">
+                                    <i class="fa fa-comment"></i> 文物有话说
+                                </button>
+                            </div>
+                            <button class="vote-btn bg-jin-red hover:bg-opacity-90 text-white font-bold py-2 px-4 rounded transition-all duration-300" data-id="3">
+                                投票
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 文物4：彩绘铜钫 -->
+                <div class="artifact-card bg-white rounded-lg overflow-hidden shadow-lg card-hover relative">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://p26-doubao-search-sign.byteimg.com/labis/1619f95a66d755139eb029522617c257~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&amp;x-expires=1780404803&amp;x-signature=aXRh5It4LmY6zFpt4Fc0sKIgjvE%3D" alt="彩绘铜钫" class="artifact-main-img w-full h-full object-cover transition-opacity duration-500">
+                        <img src="https://p26-doubao-search-sign.byteimg.com/labis/de0a8c040f004adfece4e8c50409739c~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&amp;x-expires=1780404803&amp;x-signature=ov4TyYODUtgPSqnHv1PkzZwEWys%3D" alt="彩绘铜钫细节" class="artifact-detail-img">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="text-xl font-fangzheng text-jin-red">彩绘铜钫</h3>
+                            <span class="bg-jin-bronze text-white text-sm font-bold px-2 py-1 rounded">No.4</span>
+                        </div>
+                        <p class="text-jin-dark mb-4">汉代青铜酒器，器身彩绘精美图案，工艺精湛，展现古代晋地青铜艺术的高超水平。</p>
+                        <!-- 文物有话说 -->
+                        <div class="artifact-saying bg-jin-light border-l-4 border-jin-bronze p-3 mb-4 rounded-r-lg hidden">
+                            <p class="text-jin-dark italic text-sm">
+                                <i class="fa fa-quote-left text-jin-bronze mr-2"></i>
+                                我是千年晋地文明的见证者，彩绘纹饰间流淌着古代匠人的智慧，承载着晋文化的深厚底蕴。
+                                <i class="fa fa-quote-right text-jin-bronze ml-2"></i>
+                            </p>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center">
+                                <span class="text-jin-dark font-bold mr-4">
+                                    <i class="fa fa-heart text-jin-red"></i> 
+                                    <span class="vote-count" data-id="4">876</span>
+                                </span>
+                                <button class="saying-btn text-jin-bronze hover:text-jin-red transition-colors duration-300" data-id="4">
+                                    <i class="fa fa-comment"></i> 文物有话说
+                                </button>
+                            </div>
+                            <button class="vote-btn bg-jin-red hover:bg-opacity-90 text-white font-bold py-2 px-4 rounded transition-all duration-300" data-id="4">
+                                投票
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 文物5：木胎铜鎏金壶 -->
+                <div class="artifact-card bg-white rounded-lg overflow-hidden shadow-lg card-hover relative">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://p26-doubao-search-sign.byteimg.com/labis/3dd15d3df3ae9f9c2fc5ec18796f4634~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&amp;x-expires=1780404803&amp;x-signature=qRNr8c%2Fwqg2%2Bmz2hqyoBe1J1Wsc%3D" alt="木胎铜鎏金壶" class="artifact-main-img w-full h-full object-cover transition-opacity duration-500">
+                        <img src="https://p11-doubao-search-sign.byteimg.com/ecom-shop-material/jpeg_m_63aedbaa6b35cf6f27fde789a24defa1_sx_93322_www800-800~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&amp;x-expires=1780404803&amp;x-signature=2qdrhL8optiy8ePHjcco0FesjLw%3D" alt="木胎铜鎏金壶细节" class="artifact-detail-img">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="text-xl font-fangzheng text-jin-red">木胎铜鎏金壶</h3>
+                            <span class="bg-jin-bronze text-white text-sm font-bold px-2 py-1 rounded">No.5</span>
+                        </div>
+                        <p class="text-jin-dark mb-4">清代茶具精品，木胎外镀铜鎏金，纹饰精美，体现晋商生活雅致与奢华的一面。</p>
+                        <!-- 文物有话说 -->
+                        <div class="artifact-saying bg-jin-light border-l-4 border-jin-bronze p-3 mb-4 rounded-r-lg hidden">
+                            <p class="text-jin-dark italic text-sm">
+                                <i class="fa fa-quote-left text-jin-bronze mr-2"></i>
+                                我是晋商雅致生活的缩影，木胎铜身金衣，既有实用之美，更显文化之韵，彰显晋商品味与修养。
+                                <i class="fa fa-quote-right text-jin-bronze ml-2"></i>
+                            </p>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center">
+                                <span class="text-jin-dark font-bold mr-4">
+                                    <i class="fa fa-heart text-jin-red"></i> 
+                                    <span class="vote-count" data-id="5">1,103</span>
+                                </span>
+                                <button class="saying-btn text-jin-bronze hover:text-jin-red transition-colors duration-300" data-id="5">
+                                    <i class="fa fa-comment"></i> 文物有话说
+                                </button>
+                            </div>
+                            <button class="vote-btn bg-jin-red hover:bg-opacity-90 text-white font-bold py-2 px-4 rounded transition-all duration-300" data-id="5">
+                                投票
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 查看排行按钮 -->
+                <div class="md:col-span-2 lg:col-span-3 flex justify-center mt-8">
+                    <a href="#ranking" class="inline-block bg-jin-bronze hover:bg-opacity-90 text-white font-bold py-3 px-8 rounded-lg shadow-lg btn-bronze transition-all duration-300">
+                        查看实时排行
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 票数排行 -->
+    <section id="ranking" class="py-16 bg-jin-light">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-fangzheng text-center mb-2 text-jin-red">实时票数排行</h2>
+            <p class="text-center text-jin-dark mb-12 max-w-3xl mx-auto">查看当前文物得票情况，排行实时更新。您的每一票都很重要！</p>
+            
+            <div class="bg-white rounded-lg shadow-lg p-6 max-w-4xl mx-auto">
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead>
+                            <tr class="bg-jin-red text-jin-light">
+                                <th class="py-3 px-4 text-left font-fangzheng">排名</th>
+                                <th class="py-3 px-4 text-left font-fangzheng">文物名称</th>
+                                <th class="py-3 px-4 text-right font-fangzheng">票数</th>
+                                <th class="py-3 px-4 text-center font-fangzheng">趋势</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ranking-table">
+                            <!-- 排行数据将通过JavaScript动态生成 -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="mt-8">
+                    <h3 class="text-xl font-fangzheng text-jin-red mb-4">票数趋势</h3>
+                    <div class="h-64 md:h-80">
+                        <canvas id="ranking-chart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 文物详情模态框 -->
+    <div id="artifact-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center hidden">
+        <div class="bg-white rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="p-6">
+                <div class="flex justify-between items-start mb-4">
+                    <h3 id="modal-title" class="text-2xl font-fangzheng text-jin-red"></h3>
+                    <button id="close-modal" class="text-jin-dark hover:text-jin-red text-2xl">×</button>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <img id="modal-image" src="" alt="" class="w-full h-auto rounded-lg">
+                    </div>
+                    <div>
+                        <p id="modal-description" class="text-jin-dark mb-4"></p>
+                        <div id="modal-details" class="space-y-3 text-jin-dark"></div>
+                        <div class="mt-6 flex justify-between items-center">
+                            <span id="modal-votes" class="text-jin-dark font-bold text-xl">
+                                <i class="fa fa-heart text-jin-red"></i> 
+                                <span></span>
+                            </span>
+                            <button id="modal-vote-btn" class="bg-jin-red hover:bg-opacity-90 text-white font-bold py-2 px-6 rounded transition-all duration-300">
+                                投票
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 投票规则 -->
+    <section id="rules" class="py-16 bg-jin-beige">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-fangzheng text-center mb-2 text-jin-red">投票规则</h2>
+            <p class="text-center text-jin-dark mb-12 max-w-3xl mx-auto">了解投票规则，公平参与评选</p>
+            
+            <div class="bg-white rounded-lg shadow-lg p-8 max-w-4xl mx-auto">
+                <div class="space-y-6">
+                    <div class="flex items-start">
+                        <div class="bg-jin-bronze text-white rounded-full w-8 h-8 flex items-center justify-center font-bold mr-4 flex-shrink-0">1</div>
+                        <div>
+                            <h3 class="text-xl font-fangzheng text-jin-red mb-2">投票时间</h3>
+                            <p class="text-jin-dark">本次投票活动自2025年7月1日起至2025年12月31日止，为期6个月。</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start">
+                        <div class="bg-jin-bronze text-white rounded-full w-8 h-8 flex items-center justify-center font-bold mr-4 flex-shrink-0">2</div>
+                        <div>
+                            <h3 class="text-xl font-fangzheng text-jin-red mb-2">投票资格</h3>
+                            <p class="text-jin-dark">所有访问晋商博物馆网站的用户均可参与投票，无需注册登录。</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start">
+                        <div class="bg-jin-bronze text-white rounded-full w-8 h-8 flex items-center justify-center font-bold mr-4 flex-shrink-0">3</div>
+                        <div>
+                            <h3 class="text-xl font-fangzheng text-jin-red mb-2">投票限制</h3>
+                            <p class="text-jin-dark">每个IP地址每24小时内可为每件文物投票一次，总计最多可投5票。</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start">
+                        <div class="bg-jin-bronze text-white rounded-full w-8 h-8 flex items-center justify-center font-bold mr-4 flex-shrink-0">4</div>
+                        <div>
+                            <h3 class="text-xl font-fangzheng text-jin-red mb-2">结果公布</h3>
+                            <p class="text-jin-dark">投票结束后，将于2026年1月15日在晋商博物馆官网及社交媒体平台公布最终结果。</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start">
+                        <div class="bg-jin-bronze text-white rounded-full w-8 h-8 flex items-center justify-center font-bold mr-4 flex-shrink-0">5</div>
+                        <div>
+                            <h3 class="text-xl font-fangzheng text-jin-red mb-2">特别说明</h3>
+                            <p class="text-jin-dark">活动最终解释权归晋商博物馆所有，如有作弊行为，博物馆有权取消相关投票。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="py-16 bg-jin-red">
+        <div class="container mx-auto px-4">
+            <div class="bg-white rounded-lg shadow-lg p-8 max-w-4xl mx-auto">
+                <h2 class="text-3xl md:text-4xl font-fangzheng text-center mb-8 text-jin-red">《文物有话说》节目分享</h2>
+                <div class="flex flex-col md:flex-row items-center justify-center gap-8">
+                    <div class="text-center">
+                        <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/7a48b336c1234c0e83c9ffe844611c1d~tplv-a9rns2rl98-image.image?rcl=20251204210406722F60D513125230BDC3&rk3s=8e244e95&rrcfp=f06b921b&x-expires=1767445462&x-signature=OtuGLrHljfIjcVPkMXFdhUd%2FGv4%3D" alt="《文物有话说》晋商博物馆文物投票" class="w-48 h-48 mx-auto mb-4">
+                        <p class="text-jin-dark font-bold">扫描二维码参与投票</p>
+                    </div>
+                    <div class="flex flex-col space-y-4 max-w-md">
+                        <h3 class="text-xl font-fangzheng text-jin-red">分享到社交媒体</h3>
+                        <p class="text-jin-dark">喜欢这个节目？将它分享给你的朋友，一起了解晋商文化的魅力！</p>
+                        <div class="flex space-x-4">
+                            <button class="bg-[#07C160] hover:bg-opacity-90 text-white font-bold py-2 px-4 rounded flex items-center">
+                                <i class="fa fa-weixin mr-2"></i> 微信
+                            </button>
+                            <button class="bg-[#E6162D] hover:bg-opacity-90 text-white font-bold py-2 px-4 rounded flex items-center">
+                                <i class="fa fa-weibo mr-2"></i> 微博
+                            </button>
+                            <button class="bg-[#1DA1F2] hover:bg-opacity-90 text-white font-bold py-2 px-4 rounded flex items-center">
+                                <i class="fa fa-twitter mr-2"></i>  Twitter
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-jin-dark text-jin-light py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <img src="https://p9-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/ab7c2d6a245140278cc1139de5f5261b~tplv-a9rns2rl98-image.image?rcl=2025120420524845655A6F4A4E5B217D2B&amp;rk3s=8e244e95&amp;rrcfp=f06b921b&amp;x-expires=1767444827&amp;x-signature=0iTwRhr2d2sXufi2123mJkS7wsc%3D" alt="晋商博物馆" class="h-10 w-auto">
+                        <span class="text-xl font-fangzheng">晋商博物馆</span>
+                    </div>
+                    <p class="mb-4">传承晋商文化，弘扬晋商精神</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-jin-light hover:text-jin-bronze transition-colors duration-300">
+                            <i class="fa fa-weixin text-xl"></i>
+                        </a>
+                        <a href="#" class="text-jin-light hover:text-jin-bronze transition-colors duration-300">
+                            <i class="fa fa-weibo text-xl"></i>
+                        </a>
+                        <a href="#" class="text-jin-light hover:text-jin-bronze transition-colors duration-300">
+                            <i class="fa fa-youtube-play text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-fangzheng mb-4">联系我们</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-start">
+                            <i class="fa fa-map-marker mt-1 mr-3 text-jin-bronze"></i>
+                            <span>山西省太原市迎泽区纯阳宫路21号</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-phone mr-3 text-jin-bronze"></i>
+                            <span>0351-1234567</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-envelope mr-3 text-jin-bronze"></i>
+                            <span>info@jinmerchant-museum.com</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-fangzheng mb-4">开放时间</h3>
+                    <ul class="space-y-2">
+                        <li class="flex justify-between">
+                            <span>周二至周日</span>
+                            <span>9:00 - 17:00</span>
+                        </li>
+                        <li class="flex justify-between">
+                            <span>周一</span>
+                            <span>闭馆（法定节假日除外）</span>
+                        </li>
+                        <li class="mt-4">
+                            <span class="text-jin-bronze">* 最后入场时间 16:30</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-jin-bronze border-opacity-30 mt-8 pt-8 text-center">
+                <p>© 2025 晋商博物馆 版权所有 | 晋ICP备12345678号</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 返回顶部按钮 -->
+    <button id="back-to-top" class="fixed bottom-8 right-8 bg-jin-bronze text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg opacity-0 invisible transition-all duration-300">
+        <i class="fa fa-arrow-up"></i>
+    </button>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    
+    <!-- 主要JavaScript -->
+    <script>
+        // 文物数据
+        const artifacts = [
+            {
+                id: 1,
+                name: "黄花梨嵌宝福寿纹戥子",
+                description: "清代精密计量工具，黄花梨木胎嵌宝石，工艺精湛，象征晋商诚信经营理念。",
+                artifactSaying: "我是晋商诚信的见证者，精准计量，童叟无欺，百年商道尽在权衡之间。",
+                votes: 1245,
+                image: "https://p11-doubao-search-sign.byteimg.com/labis/5ed08b42332becda24ff4dbe30c13ded~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780404782&x-signature=L%2FxZwtYxwLfp0TE2hArGJs3eQcI%3D",
+                detailImage: "https://p11-doubao-search-sign.byteimg.com/labis/818726d6202566d1db2df09dfd302a39~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780404782&x-signature=aBAQIpNh%2BcD042WIpVQx%2BBNJf7I%3D",
+                details: [
+                    "年代：清代中期",
+                    "材质：黄花梨木、宝石",
+                    "尺寸：长32cm，宽8cm",
+                    "用途：计量工具，用于精确称重",
+                    "特点：工艺精湛，纹饰精美，保存完好"
+                ]
+            },
+            {
+                id: 2,
+                name: "光绪九年蔚泰厚票号账册",
+                description: "记录蔚泰厚票号光绪九年财务往来，字体工整，见证晋商金融管理的严谨与精密。",
+                artifactSaying: "我是晋商金融智慧的载体，一笔一划记录着百年商帮的财富传奇与诚信为本的商道。",
+                votes: 987,
+                image: "https://p3-doubao-search-sign.byteimg.com/tos-cn-i-qvj2lq49k0/160ec3d3464f45f8838b17434ce09f86~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780404782&x-signature=5uHe9kG9kWjYdtr58C5jUCrxeG4%3D",
+                detailImage: "https://p3-doubao-search-sign.byteimg.com/tos-cn-i-qvj2lq49k0/aa013ad01ffc4374bf4fcf3a6f5b6256~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780404782&x-signature=v7%2BTn7O99G6Kirgwe5r1PW8lVEM%3D",
+                details: [
+                    "年代：清光绪九年（1883年）",
+                    "材质：宣纸、墨",
+                    "尺寸：长28cm，宽18cm",
+                    "内容：记录票号日常收支、汇兑业务",
+                    "特点：字体工整，账目清晰，保存完好"
+                ]
+            },
+            {
+                id: 3,
+                name: "日昇昌印章",
+                description: "中国第一家票号日昇昌的官方印章，铜质精良，印文清晰，象征晋商信用与权威。",
+                artifactSaying: "我是晋商信用的象征，一印既出，汇通天下，见证了中国金融史上的辉煌篇章。",
+                votes: 1532,
+                image: "https://p26-doubao-search-sign.byteimg.com/pgc-image/15260967764197152c7d4c6~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780404804&x-signature=3oGZDGjrB96%2BBsucCouBbvUe9Qg%3D",
+                detailImage: "https://p3-doubao-search-sign.byteimg.com/labis/image/d069289e340f81e6dc337656f30fff4b~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780404804&x-signature=21xSne3fNJnluwNrMFQj3iXw1L0%3D",
+                details: [
+                    "年代：清代道光年间",
+                    "材质：青铜",
+                    "尺寸：高8cm，印面5cm×5cm",
+                    "印文：日昇昌记",
+                    "特点：铜质精良，印文清晰，保存完好"
+                ]
+            },
+            {
+                id: 4,
+                name: "彩绘铜钫",
+                description: "汉代青铜酒器，器身彩绘精美图案，工艺精湛，展现古代晋地青铜艺术的高超水平。",
+                artifactSaying: "我是千年晋地文明的见证者，彩绘纹饰间流淌着古代匠人的智慧，承载着晋文化的深厚底蕴。",
+                votes: 876,
+                image: "https://p26-doubao-search-sign.byteimg.com/labis/1619f95a66d755139eb029522617c257~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780404803&x-signature=aXRh5It4LmY6zFpt4Fc0sKIgjvE%3D",
+                detailImage: "https://p26-doubao-search-sign.byteimg.com/labis/de0a8c040f004adfece4e8c50409739c~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780404803&x-signature=ov4TyYODUtgPSqnHv1PkzZwEWys%3D",
+                details: [
+                    "年代：汉代",
+                    "材质：青铜、矿物颜料",
+                    "尺寸：高35cm，口径12cm",
+                    "用途：酒器",
+                    "特点：器身彩绘精美图案，工艺精湛"
+                ]
+            },
+            {
+                id: 5,
+                name: "木胎铜鎏金壶",
+                description: "清代茶具精品，木胎外镀铜鎏金，纹饰精美，体现晋商生活雅致与奢华的一面。",
+                artifactSaying: "我是晋商雅致生活的缩影，木胎铜身金衣，既有实用之美，更显文化之韵，彰显晋商品味与修养。",
+                votes: 1103,
+                image: "https://p26-doubao-search-sign.byteimg.com/labis/3dd15d3df3ae9f9c2fc5ec18796f4634~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780404803&x-signature=qRNr8c%2Fwqg2%2Bmz2hqyoBe1J1Wsc%3D",
+                detailImage: "https://p11-doubao-search-sign.byteimg.com/ecom-shop-material/jpeg_m_63aedbaa6b35cf6f27fde789a24defa1_sx_93322_www800-800~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780404803&x-signature=2qdrhL8optiy8ePHjcco0FesjLw%3D",
+                details: [
+                    "年代：清代晚期",
+                    "材质：木材、铜、金",
+                    "尺寸：高25cm，口径8cm",
+                    "用途：茶具",
+                    "特点：木胎外镀铜鎏金，纹饰精美"
+                ]
+            }
+        ];
+
+        // 历史投票数据（模拟）
+        const historicalVotes = {
+            1: [1020, 1050, 1090, 1120, 1150, 1180, 1210, 1245],
+            2: [850, 870, 890, 910, 930, 950, 970, 987],
+            3: [1300, 1350, 1400, 1430, 1460, 1490, 1510, 1532],
+            4: [800, 810, 820, 830, 840, 850, 865, 876],
+            5: [980, 1000, 1020, 1040, 1060, 1080, 1095, 1103]
+        };
+
+        // DOM元素
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const voteButtons = document.querySelectorAll('.vote-btn');
+        const voteCounts = document.querySelectorAll('.vote-count');
+        const rankingTable = document.getElementById('ranking-table');
+        const backToTopButton = document.getElementById('back-to-top');
+        const artifactCards = document.querySelectorAll('.artifact-card');
+        const artifactModal = document.getElementById('artifact-modal');
+        const closeModalButton = document.getElementById('close-modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalImage = document.getElementById('modal-image');
+        const modalDescription = document.getElementById('modal-description');
+        const modalDetails = document.getElementById('modal-details');
+        const modalVotes = document.getElementById('modal-votes').querySelector('span');
+        const modalVoteButton = document.getElementById('modal-vote-btn');
+
+        // 移动端菜单切换
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 70,
+                        behavior: 'smooth'
+                    });
+                    
+                    // 如果是移动端，点击后关闭菜单
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                    }
+                }
+            });
+        });
+
+        // 返回顶部按钮
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.remove('opacity-0', 'invisible');
+                backToTopButton.classList.add('opacity-100', 'visible');
+            } else {
+                backToTopButton.classList.remove('opacity-100', 'visible');
+                backToTopButton.classList.add('opacity-0', 'invisible');
+            }
+        });
+
+        backToTopButton.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // 更新票数显示
+        function updateVoteDisplay() {
+            voteCounts.forEach(count => {
+                const id = parseInt(count.getAttribute('data-id'));
+                const artifact = artifacts.find(a => a.id === id);
+                if (artifact) {
+                    count.textContent = artifact.votes.toLocaleString();
+                }
+            });
+        }
+
+        // 投票功能
+        function handleVote(id) {
+            const artifact = artifacts.find(a => a.id === id);
+            if (artifact) {
+                // 模拟投票动画
+                const voteButton = document.querySelector(`.vote-btn[data-id="${id}"]`);
+                voteButton.classList.add('vote-animation');
+                setTimeout(() => {
+                    voteButton.classList.remove('vote-animation');
+                }, 600);
+
+                // 更新票数
+                artifact.votes += 1;
+                historicalVotes[id].push(artifact.votes);
+                
+                // 更新显示
+                updateVoteDisplay();
+                updateRankingTable();
+                updateChart();
+                
+                // 显示成功提示
+                alert(`投票成功！您已为"${artifact.name}"投了一票。`);
+            }
+        }
+
+        // 为所有投票按钮添加事件监听
+        voteButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const id = parseInt(button.getAttribute('data-id'));
+                handleVote(id);
+            });
+        });
+        
+        // 为所有"文物有话说"按钮添加事件监听
+        const sayingButtons = document.querySelectorAll('.saying-btn');
+        sayingButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const id = parseInt(button.getAttribute('data-id'));
+                const card = button.closest('.artifact-card');
+                const sayingBox = card.querySelector('.artifact-saying');
+                
+                // 切换显示/隐藏
+                if (sayingBox.classList.contains('hidden')) {
+                    sayingBox.classList.remove('hidden');
+                    button.innerHTML = '<i class="fa fa-times"></i> 收起';
+                } else {
+                    sayingBox.classList.add('hidden');
+                    button.innerHTML = '<i class="fa fa-comment"></i> 文物有话说';
+                }
+            });
+        });
+
+        // 更新排行表格
+        function updateRankingTable() {
+            // 按票数排序
+            const sortedArtifacts = [...artifacts].sort((a, b) => b.votes - a.votes);
+            
+            // 清空表格
+            rankingTable.innerHTML = '';
+            
+            // 添加排序后的文物
+            sortedArtifacts.forEach((artifact, index) => {
+                const row = document.createElement('tr');
+                row.className = 'border-b border-gray-200 hover:bg-jin-light transition-colors duration-300';
+                
+                // 排名变化动画
+                const prevRank = artifacts.findIndex(a => a.id === artifact.id) + 1;
+                const newRank = index + 1;
+                if (prevRank > newRank) {
+                    row.classList.add('rank-change-up');
+                } else if (prevRank < newRank) {
+                    row.classList.add('rank-change-down');
+                }
+                
+                // 趋势图标
+                let trendIcon = '';
+                const votesHistory = historicalVotes[artifact.id];
+                if (votesHistory.length >= 2) {
+                    const lastVote = votesHistory[votesHistory.length - 1];
+                    const prevVote = votesHistory[votesHistory.length - 2];
+                    if (lastVote > prevVote) {
+                        trendIcon = '<i class="fa fa-arrow-up text-green-600"></i>';
+                    } else if (lastVote < prevVote) {
+                        trendIcon = '<i class="fa fa-arrow-down text-red-600"></i>';
+                    } else {
+                        trendIcon = '<i class="fa fa-minus text-gray-500"></i>';
+                    }
+                }
+                
+                row.innerHTML = `
+                    <td class="py-4 px-4">
+                        <div class="flex items-center">
+                            <span class="font-bold text-jin-bronze mr-2">${index + 1}</span>
+                        </div>
+                    </td>
+                    <td class="py-4 px-4">
+                        <div class="font-fangzheng text-lg">${artifact.name}</div>
+                    </td>
+                    <td class="py-4 px-4 text-right font-bold">${artifact.votes.toLocaleString()}</td>
+                    <td class="py-4 px-4 text-center">${trendIcon}</td>
+                `;
+                
+                rankingTable.appendChild(row);
+            });
+            
+            // 更新原始数组顺序
+            artifacts.sort((a, b) => a.id - b.id);
+        }
+
+        // 初始化图表
+        let rankingChart;
+        function initChart() {
+            const ctx = document.getElementById('ranking-chart').getContext('2d');
+            
+            // 准备数据
+            const labels = ['6月1日', '6月15日', '7月1日', '7月15日', '8月1日', '8月15日', '9月1日', '9月15日'];
+            const datasets = artifacts.map(artifact => {
+                return {
+                    label: artifact.name,
+                    data: historicalVotes[artifact.id],
+                    borderColor: getColorByIndex(artifact.id - 1),
+                    backgroundColor: getColorByIndex(artifact.id - 1, 0.1),
+                    borderWidth: 2,
+                    tension: 0.3,
+                    pointRadius: 3
+                };
+            });
+            
+            rankingChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: datasets
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                font: {
+                                    family: '"SourceHanSansSC", "Microsoft YaHei", sans-serif'
+                                }
+                            }
+                        },
+                        tooltip: {
+                            mode: 'index',
+                            intersect: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: false,
+                            grid: {
+                                color: 'rgba(0, 0, 0, 0.05)'
+                            },
+                            ticks: {
+                                font: {
+                                    family: '"SourceHanSansSC", "Microsoft YaHei", sans-serif'
+                                }
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            },
+                            ticks: {
+                                font: {
+                                    family: '"SourceHanSansSC", "Microsoft YaHei", sans-serif'
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // 更新图表
+        function updateChart() {
+            artifacts.forEach(artifact => {
+                const datasetIndex = rankingChart.data.datasets.findIndex(ds => ds.label === artifact.name);
+                if (datasetIndex !== -1) {
+                    rankingChart.data.datasets[datasetIndex].data = historicalVotes[artifact.id];
+                }
+            });
+            rankingChart.update();
+        }
+
+        // 获取颜色
+        function getColorByIndex(index, alpha = 1) {
+            const colors = [
+                `rgba(139, 35, 35, ${alpha})`,   // 红色
+                `rgba(205, 127, 50, ${alpha})`,  // 青铜色
+                `rgba(218, 165, 32, ${alpha})`,  // 金色
+                `rgba(76, 175, 80, ${alpha})`,   // 绿色
+                `rgba(33, 150, 243, ${alpha})`   // 蓝色
+            ];
+            return colors[index % colors.length];
+        }
+
+        // 文物详情模态框
+        function openArtifactModal(id) {
+            const artifact = artifacts.find(a => a.id === id);
+            if (artifact) {
+                modalTitle.textContent = artifact.name;
+                modalImage.src = artifact.image;
+                modalImage.alt = artifact.name;
+                modalDescription.textContent = artifact.description;
+                
+                // 清空详情
+                modalDetails.innerHTML = '';
+                
+                // 添加详情项
+                artifact.details.forEach(detail => {
+                    const detailItem = document.createElement('p');
+                    detailItem.textContent = detail;
+                    modalDetails.appendChild(detailItem);
+                });
+                
+                // 更新票数
+                modalVotes.textContent = artifact.votes.toLocaleString();
+                
+                // 设置模态框投票按钮的ID
+                modalVoteButton.setAttribute('data-id', id);
+                
+                // 显示模态框
+                artifactModal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden'; // 防止背景滚动
+            }
+        }
+
+        // 关闭模态框
+        function closeArtifactModal() {
+            artifactModal.classList.add('hidden');
+            document.body.style.overflow = ''; // 恢复背景滚动
+        }
+
+        // 为文物卡片添加点击事件
+        artifactCards.forEach(card => {
+            card.addEventListener('click', (e) => {
+                // 如果点击的是投票按钮，不打开模态框
+                if (e.target.closest('.vote-btn')) {
+                    return;
+                }
+                
+                // 获取文物ID
+                const voteButton = card.querySelector('.vote-btn');
+                const id = parseInt(voteButton.getAttribute('data-id'));
+                
+                // 打开模态框
+                openArtifactModal(id);
+            });
+        });
+
+        // 关闭模态框按钮
+        closeModalButton.addEventListener('click', closeArtifactModal);
+        
+        // 点击模态框外部关闭
+        artifactModal.addEventListener('click', (e) => {
+            if (e.target === artifactModal) {
+                closeArtifactModal();
+            }
+        });
+        
+        // 模态框中的投票按钮
+        modalVoteButton.addEventListener('click', () => {
+            const id = parseInt(modalVoteButton.getAttribute('data-id'));
+            handleVote(id);
+            closeArtifactModal();
+        });
+
+        // 初始化
+        document.addEventListener('DOMContentLoaded', () => {
+            updateVoteDisplay();
+            updateRankingTable();
+            initChart();
+        });
+    </script>
+
+</body></html>
